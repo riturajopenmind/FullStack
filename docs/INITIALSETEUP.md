@@ -160,6 +160,14 @@ entity Orders {
 }
 
 
+Draft data in CAP is user-specific. Draft records are only visible to the user who created them. That’s why the same request may return data in one session and not in another
+
+Drafts are visible only to the user who created them
+
+
+--- cds add sample  (for ui project creation)
+
+/odata/v4/order/Orders?$filter=(IsActiveEntity eq false)
 ## Namespaces
 
 
