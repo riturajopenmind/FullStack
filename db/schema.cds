@@ -1,4 +1,4 @@
-using { Currency, managed, sap } from '@sap/cds/common';
+using { Currency, managed,temporal,cuid, sap } from '@sap/cds/common';
 namespace sap.capire.bookshop; 
 
 aspect basicInfo :{
@@ -6,7 +6,7 @@ aspect basicInfo :{
 
 }
 
-entity Books : managed ,basicInfo{ 
+entity Books : managed ,basicInfo,temporal,cuid{ 
   key ID : Integer;
   title  : localized String(111);
   descr  : localized String(1111);
@@ -28,4 +28,12 @@ entity Genres : sap.common.CodeList {
   key ID   : Integer;
   parent   : Association to Genres;
   children : Composition of many Genres on children.parent = $self;
+}
+
+
+
+
+@odata.draft.enabled
+entity Orders : cuid, managed {
+  status : String;
 }

@@ -70,6 +70,14 @@ entity Orders {
 
 An aspect in CAP is a reusable set of fields and behavior that can be applied to multiple entities without repeating code.
 
+There are following prdefined aspects.
+import { managed, cuid, uuid, temporal } from '@sap/cds/common';
+
+1. cuid
+2. managed
+3. temporal
+5. Currency 
+
 Define an Aspect
 
 aspect AuditFields {
@@ -127,3 +135,31 @@ cds deploy
 
 ## IN-MEMORY vs SQLite
 In-Memory Database (CAP default)
+
+
+## DRAFT
+
+Draft means you can edit data safely without saving it permanently until you confirm. 
+
+Draft allows users to edit data temporarily and save it only when they activate it.
+
+“Draft in SAP CAP works like Gmail.
+When I write an email in Gmail and don’t send it, Gmail saves it as a draft.
+That draft is not visible to the receiver.
+Only when I click Send, the email becomes final and visible.
+
+Similarly, in SAP CAP, when a user edits data, it is saved as a draft and not stored in the active table. Once the user clicks Activate, the draft is converted into active data, just like sending an email in Gmail
+
+How to enable Draft (simple code)
+
+@odata.draft.enabled
+entity Orders {
+  key ID : UUID;
+  customerName : String;
+  amount : Decimal;
+}
+
+
+## Namespaces
+
+
